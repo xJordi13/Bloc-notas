@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const UserController_1 = require("../controller/UserController");
+const ValidateDto_1 = require("../middleware/ValidateDto");
+const UserDto_1 = require("../dto/UserDto");
+const router = (0, express_1.Router)();
+router.post('/register', (0, ValidateDto_1.validateDto)(UserDto_1.CreateUserDto), UserController_1.registerUser);
+router.post('/login', (0, ValidateDto_1.validateDto)(UserDto_1.LoginUserDto), UserController_1.loginUser);
+exports.default = router;
